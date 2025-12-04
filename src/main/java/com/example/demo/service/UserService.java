@@ -44,6 +44,11 @@ public class UserService {
         return new UserResponse(entity.getId(), entity.getNombre(), entity.getEmail(), entity.getTelefono());
     }
 
+     // Listar entidades completas (para exportación)
+    public List<User> listarEntidades() {
+        return repository.findAll();
+    }
+
     // Actualizar usuario por id
     public UserResponse actualizar(Long id, UserRequest request) {
         User entity = repository.findById(id)
